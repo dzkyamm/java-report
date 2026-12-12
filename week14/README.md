@@ -6,8 +6,6 @@
 - **Student ID (NIM):** 264107020222
 - **Class / Attendance No.:** 1I / 21
 
-> **How to run:** the source files are in the package `week14` (folder `src/week14`). From the project root: `javac -d out src/week14/*.java`, then `java -cp out week14.CylinderConeAttendanceNo` (replace the class name with the program you want to run).
-
 ---
 
 ## 1: PRACTICAL OBJECTIVES
