@@ -1,6 +1,6 @@
 package week14;
 import java.util.Scanner;
-public class CylinderConeAttendanceNo {
+public class CylinderCone21 {
 
     static double circleArea(double r) {
         return Math.PI * r * r;

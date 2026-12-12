@@ -1,6 +1,6 @@
 package week14;
 
-public class CafeAttendance21_1 {
+public class Cafe21_1 {
     public static void Menu() {
         System.out.println("===== CAFE RESTAURANT MENU =====");
         System.out.println("1. Black Coffee - Rp 15,000");

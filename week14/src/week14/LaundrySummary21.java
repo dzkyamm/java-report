@@ -1,7 +1,7 @@
 package week14;
 import java.util.Scanner;
 
-public class LaundrySummaryAttendance21 {
+public class LaundrySummary21 {
 
     static void inputData(Scanner sc, String[] services, String[] days, int[][] data) {
         for (int i = 0; i < services.length; i++) {

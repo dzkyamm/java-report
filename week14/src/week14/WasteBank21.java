@@ -1,6 +1,6 @@
 package week14;
 import java.util.Scanner;
-public class WasteBankAttendanceNo {
+public class WasteBank21 {
 
     static Scanner sc = new Scanner(System.in);
 

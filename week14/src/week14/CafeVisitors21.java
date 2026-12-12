@@ -1,6 +1,6 @@
 package week14;
 
-public class CafeVisitorsAttendance21 {
+public class CafeVisitors21 {
 
     static void listVisitors(String... visitorNames) {
         System.out.println("Visitor Name List:");

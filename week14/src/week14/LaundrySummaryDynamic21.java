@@ -28,8 +28,8 @@ public class LaundrySummaryDynamic21 {
         }
 
         int[][] data = new int[numServices][numDays];
-        LaundrySummaryAttendance21.inputData(sc, services, days, data);
-        LaundrySummaryAttendance21.report(services, prices, days, data);
+        LaundrySummary21.inputData(sc, services, days, data);
+        LaundrySummary21.report(services, prices, days, data);
 
         sc.close();
     }

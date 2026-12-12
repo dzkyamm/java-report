@@ -24,12 +24,12 @@ The objectives of this practical session are:
 
 A function groups statements under a name so they can be executed whenever the name is called. The function `Menu()` has no parameters and returns nothing (`void`); it only prints the cafe menu. It is executed by calling `Menu();` from `main`.
 
-#### 2.1.1 Java Program Code (`CafeAttendance21_1.java`)
+#### 2.1.1 Java Program Code (`Cafe21_1.java`)
 
 ```java
 package week14;
 
-public class CafeAttendance21_1 {
+public class Cafe21_1 {
     public static void Menu() {
         System.out.println("===== CAFE RESTAURANT MENU =====");
         System.out.println("1. Black Coffee - Rp 15,000");
@@ -79,7 +79,7 @@ public static void main(String[] args) {
     error: non-static method Menu() cannot be referenced from a static context
     ```
 
-    `main` is `static`, so it belongs to the class and runs without any object. A non-static method belongs to an object (an instance) and can only be called on an object. Calling it directly from `static main` is not allowed because no object exists. Either keep `Menu()` as `static`, or create an object (`new CafeAttendance21_1().Menu();`).
+    `main` is `static`, so it belongs to the class and runs without any object. A non-static method belongs to an object (an instance) and can only be called on an object. Calling it directly from `static main` is not allowed because no object exists. Either keep `Menu()` as `static`, or create an object (`new Cafe21_1().Menu();`).
 
 * **Question 4:** Move the declaration of `Menu()` below `main`, then run the program. Does the result change? Describe the execution flow of the program, from the moment it starts until the menu list appears, then explain why the order in which functions are written inside a class does not affect their execution order.
   * **Answer:** The result does not change. Execution flow: (1) the JVM loads the class and looks for the `main` method; (2) execution starts at the first statement of `main`; (3) the statement `Menu();` makes the program jump to the `Menu()` function; (4) the 10 `println` statements run from top to bottom and the menu appears; (5) at the closing brace of `Menu()` the program returns to `main`, which then ends. The order of declaration does not matter because the compiler reads the whole class first and registers all of its methods; at run time the program does not run the methods in the order they are written, it only runs `main` and whatever `main` (directly or indirectly) calls.
@@ -90,12 +90,12 @@ public static void main(String[] args) {
 
 `Menu()` is modified to receive two parameters, a `String` (`customerName`) and a `boolean` (`isMember`). The values passed from `main` change what is printed: the name is shown in the greeting and the member message is printed only when `isMember` is `true`.
 
-#### 2.2.1 Java Program Code (`CafeAttandance21_2.java`)
+#### 2.2.1 Java Program Code (`Cafe21_2.java`)
 
 ```java
 package week14;
 
-public class CafeAttandance21_2 {
+public class Cafe21_2 {
     
     public static void Menu(String customerName, boolean isMember) {
         System.out.println("Welcome," + customerName + "!");
@@ -174,7 +174,7 @@ With `Menu("Budi", false)` the greeting becomes `Welcome,Budi!` and the line `Yo
     ```java
     import java.util.Scanner;
 
-    public class CafeAttendance21 {
+    public class Cafe21_2 {
         public static void Menu(String customerName, boolean isMember, int visitHour) {
             System.out.println("Welcome, " + customerName + "!");
 
@@ -244,12 +244,12 @@ With `Menu("Budi", false)` the greeting becomes `Welcome,Budi!` and the line `Yo
 
 The function `calculateTotalPriceAttendance21` receives the menu choice and the quantity and **returns** the total price (`int`). The price list is an `int` array; because menu numbers start at 1 but array indexes at 0, the price is read with `itemPrices[menuChoice - 1]`. `main` stores the returned value in `totalPayment` and prints it.
 
-#### 2.3.1 Java Program Code (`CafeAttandance21_3.java`)
+#### 2.3.1 Java Program Code (`Cafe21_3.java`)
 
 ```java
 package week14;
 import java.util.Scanner;
-public class CafeAttandance21_3 {
+public class Cafe21_3 {
     
     public static void Menu(String customerName, boolean isMember) {
         System.out.println("Welcome," + customerName + "!");
@@ -331,7 +331,7 @@ The total is 15,000 x 3 = Rp45,000, which matches the price and the quantity ord
     ```java
     import java.util.Scanner;
 
-    public class CafeAttendance21 {
+    public class Cafe21_3 {
         public static int calculateTotalPriceAttendance21(int menuChoice, int itemCount) {
             int[] itemPrices = {15000, 20000, 22000, 12000, 10000, 18000};
             return itemPrices[menuChoice - 1] * itemCount;
@@ -409,12 +409,12 @@ The total is 15,000 x 3 = Rp45,000, which matches the price and the quantity ord
 
 A varargs parameter (`String... visitorNames`) lets a function receive any number of arguments of the same type. Inside the function it behaves like an array, so `visitorNames.length` and `visitorNames[i]` are used.
 
-#### 2.4.1 Java Program Code (`CafeVisitorsAttendance21.java`)
+#### 2.4.1 Java Program Code (`CafeVisitors21.java`)
 
 ```java
 package week14;
 
-public class CafeVisitorsAttendance21 {
+public class CafeVisitors21 {
 
     static void listVisitors(String... visitorNames) {
         System.out.println("Visitor Name List:");
@@ -512,12 +512,12 @@ The same function works for 3, 1, and 4 names: the number of lines printed follo
 
 The same calculation (area of a rectangle and volume of a cuboid) is written in two ways: all in `main` (without functions), and with the functions `calculateArea` and `calculateVolume`.
 
-#### 2.5.1 Java Program Code Without Functions (`CuboidCalculatorAttendance.java`)
+#### 2.5.1 Java Program Code Without Functions (`CuboidCalculator21.java`)
 
 ```java
 package week14;
 import java.util.Scanner;
-public class CuboidCalculatorAttendance {
+public class CuboidCalculator21 {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -549,7 +549,7 @@ The version with functions (step 3 of the jobsheet), using the same input and ou
 ```java
 import java.util.Scanner;
 
-public class CuboidCalculatorAttendance {
+public class CuboidCalculator21 {
     static int calculateArea(int length, int width) {
         int area = length * width;
         return area;
@@ -642,14 +642,14 @@ Validation by hand: area = 4 x 6 = 24 and volume = 4 x 6 x 9 = 216, which matche
 
 ### 3.1 Assignment 1: Solid Geometry (Odd Attendance Number: Cylinder and Cone)
 
-The attendance number is 21 (odd), so the class `CylinderConeAttendanceNo` is created. `circleArea` returns the area of a circle; `cylinderVolume` calls `circleArea` and multiplies by the height; `cylinderSurfaceArea` uses the formula 2 x pi x r x (r + h); `coneVolume` calls `cylinderVolume` and divides the result by 3. The `main` function shows a menu inside a `do-while` loop, reads the radius and the height, uses a `switch` to call the matching function, and stops when the user chooses 0. The division by 3 is applied to a `double`, so the result is not truncated.
+The attendance number is 21 (odd), so the class `CylinderCone21` is created. `circleArea` returns the area of a circle; `cylinderVolume` calls `circleArea` and multiplies by the height; `cylinderSurfaceArea` uses the formula 2 x pi x r x (r + h); `coneVolume` calls `cylinderVolume` and divides the result by 3. The `main` function shows a menu inside a `do-while` loop, reads the radius and the height, uses a `switch` to call the matching function, and stops when the user chooses 0. The division by 3 is applied to a `double`, so the result is not truncated.
 
-#### 3.1.1 Java Program Code (`CylinderConeAttendanceNo.java`)
+#### 3.1.1 Java Program Code (`CylinderCone21.java`)
 
 ```java
 package week14;
 import java.util.Scanner;
-public class CylinderConeAttendanceNo {
+public class CylinderCone21 {
 
     static double circleArea(double r) {
         return Math.PI * r * r;
@@ -733,12 +733,12 @@ The cone volume is one third of the cylinder volume (235.619... / 3 = 78.539...)
 
 The program records the deposits (in kg) of N customers using functions. `inputDeposits(n)` reads the weights and **returns** a `double[]`, `displayDeposits` prints them, `totalDeposits` returns the sum, `calculateBalance` returns `deposit * pricePerKg` (Rp3,000 per kg is passed from `main`), and `topDepositor` returns the **index** of the largest deposit. `Scanner` is declared as a `static` field so that every function can use the same instance.
 
-#### 3.2.1 Java Program Code (`WasteBankAttendanceNo.java`)
+#### 3.2.1 Java Program Code (`WasteBank21.java`)
 
 ```java
 package week14;
 import java.util.Scanner;
-public class WasteBankAttendanceNo {
+public class WasteBank21 {
 
     static Scanner sc = new Scanner(System.in);
 
@@ -859,13 +859,13 @@ The laundry data of Mr. Rudi is stored in a 2-dimensional array `data[service][d
 
 > **Note:** both programs below follow the jobsheet specification, and all outputs shown were produced by running them.
 
-#### 3.3.1 Java Program Code (a) (`LaundrySummaryAttendance21.java`)
+#### 3.3.1 Java Program Code (a) (`LaundrySummary21.java`)
 
 ```java
 package week14;
 import java.util.Scanner;
 
-public class LaundrySummaryAttendance21 {
+public class LaundrySummary21 {
 
     static void inputData(Scanner sc, String[] services, String[] days, int[][] data) {
         for (int i = 0; i < services.length; i++) {
@@ -1038,8 +1038,8 @@ public class LaundrySummaryDynamic21 {
         }
 
         int[][] data = new int[numServices][numDays];
-        LaundrySummaryAttendance21.inputData(sc, services, days, data);
-        LaundrySummaryAttendance21.report(services, prices, days, data);
+        LaundrySummary21.inputData(sc, services, days, data);
+        LaundrySummary21.report(services, prices, days, data);
 
         sc.close();
     }
