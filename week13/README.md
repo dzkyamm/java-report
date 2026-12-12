@@ -6,8 +6,6 @@
 - **Student ID (NIM):** 264107020222
 - **Class / Attendance No.:** 1I / 21
 
-> **How to run:** the source files are in the package `week13` (folder `src/week13`). From the project root: `javac -d out src/week13/*.java`, then `java -cp out week13.Cinema21` (replace `Cinema21` with the class you want to run).
-
 ---
 
 ## 1: PRACTICAL OBJECTIVES
